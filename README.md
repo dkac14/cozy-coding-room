@@ -1,4 +1,4 @@
-# graphic-coding-js
+# cozy-coding-room
 
 Un GIF de pixel art acogedor —*Cozy Coding Room*— que refleja tu actividad real de GitHub del día. Una habitación 3:2 con escritorio, portátil, teclado y ratón morados, lámpara, luces de hadas, pósters, peluches y una foto enmarcada de tres perros; la escena cambia de estado según cuánto hayas contribuido hoy y se reproduce en bucle perfecto para incrustarla en tu README de perfil.
 
@@ -111,8 +111,8 @@ Ejemplo: un día con 3 commits, 1 PR y 1 issue vale `3·1 + 1·2 + 1·1,5 = 6,5`
 ## Instalación y configuración
 
 ```bash
-git clone https://github.com/<tu-usuario>/graphic-coding-js.git
-cd graphic-coding-js
+git clone https://github.com/<tu-usuario>/cozy-coding-room.git
+cd cozy-coding-room
 npm install
 cp .env.example .env    # en PowerShell: Copy-Item .env.example .env
 ```
@@ -201,7 +201,7 @@ El flujo tiene `permissions: contents: write` y `concurrency` para no solapar ej
 Para incrustarlo en tu README de perfil:
 
 ```markdown
-![Cozy coding room](https://github.com/dkac14/graphic-coding-js/blob/main/output/coding-room.gif?raw=true)
+![Cozy coding room](https://github.com/dkac14/cozy-coding-room/blob/main/output/coding-room.gif?raw=true)
 ```
 
 ## Presupuesto de tamaño y escala

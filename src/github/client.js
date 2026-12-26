@@ -53,7 +53,7 @@ export async function fetchActivity(config, { now = new Date(), fetchImpl = glob
         headers: {
           Authorization: `Bearer ${config.githubToken}`,
           'Content-Type': 'application/json',
-          'User-Agent': 'graphic-coding-js-cozy-room',
+          'User-Agent': 'cozy-coding-room',
         },
         body: JSON.stringify({ query, variables }),
       }, 15_000);
