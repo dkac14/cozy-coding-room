@@ -1,0 +1,67 @@
+name: Update coding room GIF
+
+on:
+  schedule:
+    # Every 2 hours at :17 UTC (offset from the top of the hour to reduce
+    # scheduled-workflow delays).
+    - cron: '17 */2 * * *'
+    # 23:53 in Guayaquil (UTC-5) = 04:53 UTC next day: refresh right before the
+    # local day changes so the GIF is already on the correct day at midnight.
+    - cron: '53 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-coding-room-gif
+  cancel-in-progress: false
+
+jobs:
+  update-gif:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Generate GIF from GitHub activity
+        env:
+          # Personal access token of the profile owner (NOT the default
+          # GITHUB_TOKEN: it cannot read private contribution counts).
+          GITHUB_TOKEN: ${{ secrets.GH_ACTIVITY_TOKEN }}
+          # Optional repository variables; sensible defaults otherwise.
+          GITHUB_USERNAME: ${{ vars.GITHUB_USERNAME || github.repository_owner }}
+          TIMEZONE: ${{ vars.TIMEZONE || 'America/Guayaquil' }}
+          ACTIVITY_THRESHOLDS: ${{ vars.ACTIVITY_THRESHOLDS }}
+          OUTPUT_PATH: ./output/coding-room.gif
+          TEST_MODE: 'false'
+        run: npm run generate
+
+      - name: Commit updated GIF if it changed
+        run: |
+          if [ ! -f output/coding-room.gif ]; then
+            echo "::error::output/coding-room.gif was not generated"
+            exit 1
+          fi
+          git add output/coding-room.gif
+          if git diff --cached --quiet -- output/coding-room.gif; then
+            echo "The GIF did not change; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update coding room GIF [skip ci]"
+          git push

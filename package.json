@@ -1,0 +1,25 @@
+{
+  "name": "cozy-coding-room",
+  "version": "1.0.0",
+  "description": "Cozy pixel-art GIF that reflects real GitHub activity from a developer's room.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "generate": "node src/cli/generate.js",
+    "simulate": "node src/cli/generate.js --simulate",
+    "preview": "node src/cli/preview.js",
+    "preview:all": "node src/cli/preview.js --all",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.65",
+    "dotenv": "^16.4.7",
+    "gifenc": "^1.0.3"
+  },
+  "devDependencies": {
+    "omggif": "^1.0.10"
+  }
+}
